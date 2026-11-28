@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { DOS_WORKSPACE_LIVE_URL } from "../lib/dos-workspace";
+import HeroWcScript from "../components/HeroWcScript";
 
 export const metadata: Metadata = {
   title: "DOS Workspace Demo",
@@ -28,6 +29,14 @@ export default function WorkspaceDemoPage() {
         <p className="mt-3 text-center text-xs text-ink-muted max-w-xl mx-auto leading-relaxed px-2">
           Interactive preview. If the workspace does not appear below, open it directly — some browsers block embedded apps.
         </p>
+
+        <section id="micah-demo" aria-labelledby="micah-demo-title" className="mt-4 scroll-mt-32 rounded-2xl border border-white/10 p-4 text-center">
+          <h2 id="micah-demo-title" className="text-lg font-semibold text-white">Micah Voice and Chat Demo</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            Start a voice call below or use the chat bubble to message Micah.
+          </p>
+          <HeroWcScript />
+        </section>
 
         <div className="mt-4 flex flex-1 min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[var(--dos-forest-950)] shadow-[0_0_60px_-20px_rgba(139,92,246,0.45)] ring-1 ring-violet-500/20">
           <iframe

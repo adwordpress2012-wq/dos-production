@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 const WC_ID = "6a6402f720cc16c7919fc5b9";
+type VoiceWidget = HTMLElement & { widgetId?: string };
 
 // Mount the provider's actual widget here; no custom orb graphics or controls.
 export default function HeroWcScript() {
@@ -11,8 +12,14 @@ export default function HeroWcScript() {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
+    const parking = document.getElementById("dos-voice-widget-parking") ?? document.createElement("div");
+    parking.id = "dos-voice-widget-parking";
+    parking.hidden = true;
+    if (!parking.isConnected) document.body.appendChild(parking);
+
+    let widget: VoiceWidget | undefined;
     const placeWidget = () => {
-      const widget = Array.from(document.querySelectorAll<HTMLElement & { widgetId?: string }>("chat-widget"))
+      widget ??= Array.from(document.querySelectorAll<VoiceWidget>("chat-widget"))
         .find((element) => element.widgetId === WC_ID);
       if (widget && widget.parentElement !== mount) mount.appendChild(widget);
     };
@@ -23,20 +30,19 @@ export default function HeroWcScript() {
 
     // next/script deduplicates by src; both distinct widgets use the same loader URL.
     // A native script preserves the provider's separate data-widget-id initialisation.
-    let script = document.querySelector<HTMLScriptElement>(`script[data-widget-id="${WC_ID}"]`);
-    const ownsScript = !script;
-    if (!script) {
-      script = document.createElement("script");
+    if (!document.querySelector(`script[data-widget-id="${WC_ID}"]`)) {
+      const script = document.createElement("script");
       script.src = "https://widgets.leadconnectorhq.com/loader.js";
       script.dataset.resourcesUrl = "https://widgets.leadconnectorhq.com/chat-widget/loader.js";
       script.dataset.widgetId = WC_ID;
       script.async = true;
-      mount.appendChild(script);
+      parking.appendChild(script);
     }
     return () => {
       observer.disconnect();
       window.removeEventListener("LC_chatWidgetLoaded", placeWidget);
-      if (ownsScript) script?.remove();
+      // The provider retains its initialization state across client navigation.
+      if (widget?.parentElement === mount) parking.appendChild(widget);
     };
   }, []);
 

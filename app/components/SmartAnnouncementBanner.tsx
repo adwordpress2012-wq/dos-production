@@ -1,12 +1,16 @@
+"use client";
+
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, Bell } from "lucide-react";
+import { DOS_WORKSPACE_DEMO_PATH } from "../lib/dos-workspace";
 import styles from "./SmartAnnouncementBanner.module.css";
 
+const micahDemoHref = `${DOS_WORKSPACE_DEMO_PATH}#micah-demo`;
+
 const dosAnnouncement = {
-  headline: "LIVE BUSINESS AUTOMATION DEMO NOW AVAILABLE — Experience DOS in Action!",
-  ctaLabel: "EXPLORE BRIDAL LIVE DEMO",
-  href: "https://bridal.shopos.com.au/live-demo",
+  headline: "EXPERIENCE MICAH — LIVE AI VOICE & CHAT",
+  ctaLabel: "EXPLORE LIVE DEMO",
   colors: {
     surface: "var(--dos-forest-950)",
     glow: "var(--dos-forest-700)",
@@ -22,14 +26,12 @@ const dosAnnouncement = {
   ],
 };
 
-type Announcement = Omit<typeof dosAnnouncement, "href"> & { href: string };
-
 export default function SmartAnnouncementBanner({
   announcement = dosAnnouncement,
 }: {
-  announcement?: Announcement;
+  announcement?: typeof dosAnnouncement;
 }) {
-  const { headline, ctaLabel, href, colors, messages } = announcement;
+  const { headline, ctaLabel, colors, messages } = announcement;
   const theme = {
     "--sab-surface": colors.surface,
     "--sab-glow": colors.glow,
@@ -45,7 +47,17 @@ export default function SmartAnnouncementBanner({
             <Bell size={22} />
           </span>
           <p className={styles.headline}>{headline}</p>
-          <Link className={styles.cta} href={href}>
+          <Link
+            className={styles.cta}
+            href={micahDemoHref}
+            onNavigate={(event) => {
+              if (window.location.pathname + window.location.hash !== micahDemoHref) return;
+              const demo = document.getElementById("micah-demo");
+              if (!demo) return;
+              event.preventDefault();
+              demo.scrollIntoView();
+            }}
+          >
             {ctaLabel} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
