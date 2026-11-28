@@ -4,6 +4,19 @@ import { ExternalLink } from "lucide-react";
 import { DOS_WORKSPACE_LIVE_URL } from "../lib/dos-workspace";
 import HeroWcScript from "../components/HeroWcScript";
 
+const chatWidgetDocument = `<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Micah chat demo</title>
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b010d9210f9c20b4de2edea"></script>
+</body>
+</html>`;
+
 export const metadata: Metadata = {
   title: "DOS Workspace Demo",
   description:
@@ -26,25 +39,19 @@ export default function WorkspaceDemoPage() {
           </span>
         </div>
 
-        <p className="mt-3 text-center text-xs text-ink-muted max-w-xl mx-auto leading-relaxed px-2">
-          Interactive preview. If the workspace does not appear below, open it directly — some browsers block embedded apps.
-        </p>
-
         <section id="micah-demo" aria-labelledby="micah-demo-title" className="mt-4 scroll-mt-32 rounded-2xl border border-white/10 p-4 text-center">
           <h2 id="micah-demo-title" className="text-lg font-semibold text-white">Micah Voice and Chat Demo</h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Start a voice call below or use the chat bubble to message Micah.
+            Start a voice call below or choose a chat option in the demo panel.
           </p>
           <HeroWcScript />
         </section>
 
         <div className="mt-4 flex flex-1 min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[var(--dos-forest-950)] shadow-[0_0_60px_-20px_rgba(139,92,246,0.45)] ring-1 ring-violet-500/20">
           <iframe
-            title="DOS Workspace demo"
-            src={DOS_WORKSPACE_LIVE_URL}
-            className="h-[min(78vh,900px)] w-full flex-1 border-0 bg-[var(--dos-forest-950)] sm:h-[min(82vh,960px)]"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="clipboard-read; clipboard-write"
+            title="Micah chat demo"
+            srcDoc={chatWidgetDocument}
+            className="h-[610px] w-full border-0 bg-[var(--dos-forest-950)]"
           />
         </div>
 
@@ -55,7 +62,7 @@ export default function WorkspaceDemoPage() {
             rel="noreferrer"
             className="btn-neon inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
           >
-            Open in new tab
+            Open Command Centre
             <ExternalLink className="h-4 w-4" />
           </a>
           <Link href="/pricing" className="btn-ghost rounded-xl px-5 py-2.5 text-sm font-medium text-white">

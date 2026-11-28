@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { DOS_WORKSPACE_DEMO_PATH } from "../lib/dos-workspace";
 
 const STANDALONE_ROUTE_PREFIXES = [
   "/saas/quote/builder",
@@ -27,11 +28,17 @@ function isStandalonePath(pathname: string | null) {
 
 export default function MarketingChatWidgetScript() {
   const pathname = usePathname();
+  const isWorkspaceDemo = pathname === DOS_WORKSPACE_DEMO_PATH;
   const [hostname, setHostname] = useState<string | null>(null);
 
   useEffect(() => {
     setHostname(window.location.hostname.toLowerCase());
   }, []);
+
+  // A previously loaded site chat survives client-side navigation.
+  if (isWorkspaceDemo) {
+    return <style>{`chat-widget#micah-dos-chat-widget { display: none !important; }`}</style>;
+  }
 
   if (
     hostname === null ||
