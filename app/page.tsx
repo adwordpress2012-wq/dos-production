@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import TalkToMicahButton from "./components/TalkToMicahButton";
+import VideoFeature from "./components/VideoFeature";
 import { SuperMicahLeadFormTrigger } from "./components/SuperMicahLeadForm";
 import { createPageMetadata } from "./lib/seo";
 import styles from "./home.module.css";
@@ -89,6 +90,23 @@ export default function Home() {
           />
         </svg>
       </section>
+
+      <VideoFeature
+        id="founder-welcome"
+        eyebrow="A Message From Our Founder"
+        title="Making Business Easier Through Smart Automation"
+        description={[
+          "At Directive OS, we believe technology should simplify your business, not complicate it.",
+          "Discover how our smart business systems can help you save time, reduce operational costs and create more opportunities for growth.",
+        ]}
+        presenter={{ name: "Jayson Ocampo", role: "Founder — Directive OS" }}
+        video={{
+          src: "/videos/dos-vid-001-v1-2.mp4",
+          poster: "/videos/dos-vid-001-v1-2.webp",
+        }}
+        disclosure="Presented using our founder's authorised AI Digital Twin."
+        cta={{ href: "/ecosystem", label: "Explore Our Business Systems" }}
+      />
 
       <section className={styles.section} aria-labelledby="pain-title">
         <div className={styles.container}>

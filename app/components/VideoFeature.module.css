@@ -1,0 +1,67 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-areas: "heading media" "details media";
+  grid-template-rows: 1fr 1fr;
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: 20px;
+}
+
+.heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+.media {
+  grid-area: media;
+  align-self: center;
+  margin: 0;
+  color: var(--dos-forest-700);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: var(--dos-forest-950);
+  box-shadow: 0 18px 42px rgb(var(--dos-forest-700-rgb) / 0.14);
+}
+
+.media figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.details {
+  grid-area: details;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--dos-forest-700);
+}
+
+.details p + p {
+  margin-top: 12px;
+}
+
+.details .presenter {
+  margin-block: 20px;
+}
+
+.presenter strong,
+.presenter span {
+  display: block;
+}
+
+.presenter strong {
+  color: var(--dos-forest-900);
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "media" "details";
+    grid-template-rows: auto;
+  }
+}
