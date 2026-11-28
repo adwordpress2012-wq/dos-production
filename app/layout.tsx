@@ -4,6 +4,7 @@ import Script from "next/script";
 
 import "./globals.css";
 import Nav from "./components/Nav";
+import SmartAnnouncementBanner from "./components/SmartAnnouncementBanner";
 import Footer from "./components/Footer";
 import BackgroundFx from "./components/BackgroundFx";
 import ChromeGate from "./components/ChromeGate";
@@ -67,6 +68,7 @@ export default function RootLayout({
           <ChromeGate>
             <BackgroundFx />
             <Nav />
+            <SmartAnnouncementBanner />
           </ChromeGate>
 
           {children}

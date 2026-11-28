@@ -86,7 +86,7 @@
 .dark .eyebrow { color:var(--dos-forest-200); }
 
 /* Approved split hero: existing copy/actions at left, unaltered Micah photo at right. */
-.hero { background:var(--dos-forest-800); padding:112px 0 0; }
+.hero { background:var(--dos-forest-800); padding:0; }
 .hero::before,.hero::after { background:none; }
 .heroGrid { width:100%; max-width:1480px; grid-template-columns:1fr 1fr; gap:0; align-items:stretch; }
 .heroGrid > div:first-child { display:flex; flex-direction:column; justify-content:center; padding:64px clamp(24px,5vw,80px) 96px; }
@@ -103,5 +103,5 @@
 .heroImage { position:relative; min-width:0; min-height:620px; background:var(--dos-forest-100); }
 .heroImage img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
 @media(min-width:1480px) { .hero { background:linear-gradient(90deg,var(--dos-forest-800) 50%,var(--dos-forest-100) 50%); } }
-@media(max-width:1000px) and (min-width:701px) { .hero { padding-top:100px; } .heroGrid > div:first-child { padding:48px 28px 56px; } }
-@media(max-width:700px) { .hero { padding-top:88px; } .heroGrid { grid-template-columns:1fr; } .heroGrid > div:first-child { padding:40px 24px 44px; } .heroImage { min-height:0; } .heroImage img { position:static; height:auto; object-fit:contain; } }
+@media(max-width:1000px) and (min-width:701px) { .heroGrid > div:first-child { padding:48px 28px 56px; } }
+@media(max-width:700px) { .heroGrid { grid-template-columns:1fr; } .heroGrid > div:first-child { padding:40px 24px 44px; } .heroImage { min-height:0; } .heroImage img { position:static; height:auto; object-fit:contain; } }
