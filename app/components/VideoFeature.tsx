@@ -8,8 +8,15 @@ type VideoFeatureProps = {
   eyebrow: string;
   title: string;
   description: string[];
+  emphasis?: string;
+  variant?: "instacdm";
   presenter?: { name: string; role: string };
-  video: { src: string; poster: string; captions?: string };
+  video: {
+    src: string;
+    poster: string;
+    captions?: string;
+    dimensions?: { width: number; height: number };
+  };
   disclosure?: string;
   cta: { href: string; label: string };
 };
@@ -19,13 +26,20 @@ export default function VideoFeature({
   eyebrow,
   title,
   description,
+  emphasis,
+  variant,
   presenter,
   video,
   disclosure,
   cta,
 }: VideoFeatureProps) {
+  const isInstaCDM = variant === "instacdm";
+
   return (
-    <section className={styles.section} aria-labelledby={id}>
+    <section
+      className={isInstaCDM ? `${styles.section} ${styles.dark} ${feature.instaCDM}` : styles.section}
+      aria-labelledby={id}
+    >
       <div className={`${styles.container} ${feature.grid}`}>
         <div className={feature.heading}>
           <p className={styles.eyebrow}>{eyebrow}</p>
@@ -39,8 +53,8 @@ export default function VideoFeature({
             playsInline
             preload="none"
             poster={video.poster}
-            width={1920}
-            height={1080}
+            width={video.dimensions?.width ?? 1920}
+            height={video.dimensions?.height ?? 1080}
           >
             <source src={video.src} type="video/mp4" />
             {video.captions && (
@@ -52,6 +66,7 @@ export default function VideoFeature({
         </figure>
         <div className={feature.details}>
           {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {emphasis && <p><strong>{emphasis}</strong></p>}
           {presenter && (
             <p className={feature.presenter}>
               <strong>{presenter.name}</strong>

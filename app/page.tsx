@@ -241,40 +241,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        className={`${styles.section} ${styles.dark}`}
-        aria-labelledby="micah-title"
-      >
-        <div className={`${styles.container} ${styles.micahGrid}`}>
-          <Image
-            src="/micah/micah-standing-hero.webp"
-            alt="Micah, the DOS business assistant"
-            width={1254}
-            height={1254}
-            sizes="(max-width: 700px) 160px, 240px"
-            className={`${styles.micahImage} aspect-square object-cover object-top`}
-          />
-
-          <div>
-            <p className={styles.eyebrow}>Experience DOS</p>
-
-            <h2 id="micah-title">See Business Automation Working Live</h2>
-
-            <p className={styles.intro}>
-              Ask Micah about DOS, explain a business problem, or see how a
-              customer enquiry can be captured and guided automatically.
-            </p>
-
-            <TalkToMicahButton
-              context="homepage-live"
-              className={styles.primary}
-            >
-              Talk to Micah
-              <ArrowRight size={18} aria-hidden />
-            </TalkToMicahButton>
-          </div>
-        </div>
-      </section>
+      <VideoFeature
+        id="instacdm-title"
+        variant="instacdm"
+        eyebrow="InstaCDM — Powered by Directive OS"
+        title="Turn Instagram Comments Into Business Opportunities"
+        description={[
+          "Imagine automatically responding to potential customers while you're busy running your business.",
+          "InstaCDM turns selected Instagram comments into private conversations, helping you capture leads, respond faster and create more business opportunities.",
+        ]}
+        emphasis="No website required."
+        video={{
+          src: "/videos/micah-instacdm.mp4",
+          poster: "/videos/micah-instacdm.webp",
+          dimensions: { width: 720, height: 1280 },
+        }}
+        disclosure="Micah is an AI presenter."
+        cta={{ href: "https://instacdm.com.au/demo", label: "See How InstaCDM Works" }}
+      />
 
       <section
         className={`${styles.section} ${styles.final}`}
