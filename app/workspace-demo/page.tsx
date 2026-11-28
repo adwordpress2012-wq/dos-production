@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ExternalLink } from "lucide-react";
-import { DOS_WORKSPACE_LIVE_URL } from "../lib/dos-workspace";
 import HeroWcScript from "../components/HeroWcScript";
 
 const chatWidgetDocument = `<!doctype html>
@@ -53,21 +50,6 @@ export default function WorkspaceDemoPage() {
             srcDoc={chatWidgetDocument}
             className="h-[610px] w-full border-0 bg-[var(--dos-forest-950)]"
           />
-        </div>
-
-        <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <a
-            href={DOS_WORKSPACE_LIVE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-neon inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            Open Command Centre
-            <ExternalLink className="h-4 w-4" />
-          </a>
-          <Link href="/pricing" className="btn-ghost rounded-xl px-5 py-2.5 text-sm font-medium text-white">
-            View pricing
-          </Link>
         </div>
       </div>
     </main>
