@@ -101,7 +101,7 @@ export default function Home() {
         ]}
         presenter={{ name: "Jayson Ocampo", role: "Founder — Directive OS" }}
         video={{
-          src: "/videos/dos-vid-001-v1-2.mp4",
+          src: "/videos/aj-founder-message-v2.mp4",
           poster: "/videos/dos-vid-001-v1-2.webp",
         }}
         disclosure="Presented using our founder's authorised AI Digital Twin."
